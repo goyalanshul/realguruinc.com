@@ -168,6 +168,8 @@
              class="btn btn-sm bg-[#25D366] hover:bg-[#1ebe5d] border-none text-white rounded-full mt-3 w-full">
             <i class="fa-brands fa-whatsapp"></i> Get Price List
           </a>
+          <a href="#enquiry-form" data-enquiry-project="royal-nest" aria-label="Enquire online about Omaxe Royal Nest"
+             class="link text-center text-sm text-neutral-content/80">Enquire online</a>
         </div>
       </article>
 
@@ -192,6 +194,8 @@
              class="btn btn-sm bg-[#25D366] hover:bg-[#1ebe5d] border-none text-white rounded-full mt-3 w-full">
             <i class="fa-brands fa-whatsapp"></i> Get Details
           </a>
+          <a href="#enquiry-form" data-enquiry-project="world-street" aria-label="Enquire online about Omaxe World Street West Zone"
+             class="link text-center text-sm text-neutral-content/80">Enquire online</a>
         </div>
       </article>
 
@@ -245,6 +249,8 @@
              class="btn btn-sm bg-[#25D366] hover:bg-[#1ebe5d] border-none text-white rounded-full mt-3 w-full">
             <i class="fa-brands fa-whatsapp"></i> Get Details
           </a>
+          <a href="#enquiry-form" data-enquiry-project="omaxe-chowk" aria-label="Enquire online about Omaxe Chowk"
+             class="link text-center text-sm text-neutral-content/80">Enquire online</a>
         </div>
       </article>
 
@@ -272,6 +278,8 @@
              class="btn btn-sm bg-[#25D366] hover:bg-[#1ebe5d] border-none text-white rounded-full mt-3 w-full">
             <i class="fa-brands fa-whatsapp"></i> Get Details
           </a>
+          <a href="#enquiry-form" data-enquiry-project="nh-152" aria-label="Enquire online about Premium Residences NH-152"
+             class="link text-center text-sm text-neutral-content/80">Enquire online</a>
         </div>
       </article>
 
@@ -500,7 +508,7 @@
           <p class="text-xs text-slate-500 mb-2">We will call you back within a few hours.</p>
           <!-- Submits via FormSubmit.co (no account needed) to enquiry@realguruinc.com. -->
           <!-- IMPORTANT: the first-ever submission triggers a one-time "Activate Form" email to that inbox — someone must click it or later submissions will be silently dropped. -->
-          <form id="enquiry-form" action="https://formsubmit.co/enquiry@realguruinc.com" method="POST" class="space-y-3">
+          <form id="enquiry-form" action="https://formsubmit.co/enquiry@realguruinc.com" method="POST" class="space-y-3 scroll-mt-24">
             <input type="hidden" name="_subject" value="New Website Enquiry">
             <input type="hidden" name="_template" value="table">
             <input type="hidden" name="_captcha" value="false">
@@ -520,11 +528,11 @@
               <label class="label py-1" for="cf-project"><span class="label-text text-xs text-slate-500">I Am Interested In</span></label>
               <select id="cf-project" name="project" class="select select-bordered w-full bg-white text-slate-900" required>
                 <option value="">— Choose a project —</option>
-                <option>Omaxe Royal Nest (Plots, Ludhiana)</option>
-                <option>Omaxe World Street West Zone (New Chandigarh)</option>
-                <option>Omaxe Chowk (Ludhiana)</option>
-                <option>Premium Residences — NH-152</option>
-                <option>General Enquiry</option>
+                <option data-project-code="royal-nest">Omaxe Royal Nest (Plots, Ludhiana)</option>
+                <option data-project-code="world-street">Omaxe World Street West Zone (New Chandigarh)</option>
+                <option data-project-code="omaxe-chowk">Omaxe Chowk (Ludhiana)</option>
+                <option data-project-code="nh-152">Premium Residences — NH-152</option>
+                <option data-project-code="general">General Enquiry</option>
               </select>
             </div>
             <div class="form-control">
@@ -621,18 +629,56 @@
   var status = document.getElementById('enquiry-status');
   var submitBtn = document.getElementById('enquiry-submit');
   var honey = form.querySelector('[name="_honey"]');
+  var project = document.getElementById('cf-project');
+  var lastSubmission;
+
+  document.querySelectorAll('[data-enquiry-project]').forEach(function (link) {
+    link.addEventListener('click', function () {
+      var option = Array.from(project.options).find(function (candidate) {
+        return candidate.dataset.projectCode === link.dataset.enquiryProject;
+      });
+      if (option) project.value = option.value;
+    });
+  });
+
+  function submissionDetails(data) {
+    return JSON.stringify(['name', 'phone', 'project', 'message'].map(function (field) {
+      return String(data.get(field) || '').trim();
+    }));
+  }
+
+  function newReference() {
+    if (!window.crypto || !window.crypto.getRandomValues) return '';
+    return 'RG-' + Array.from(window.crypto.getRandomValues(new Uint8Array(12)), function (byte) {
+      return byte.toString(16).padStart(2, '0');
+    }).join('');
+  }
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    if (honey.value) return; // bot filled the hidden field
+    if (honey.value || submitBtn.disabled) return;
 
+    var data = new FormData(form);
+    var details = submissionDetails(data);
+    var selectedOption = project.options[project.selectedIndex];
+    var projectCode = selectedOption && selectedOption.dataset.projectCode;
+    if (!lastSubmission || lastSubmission.details !== details) {
+      lastSubmission = { details: details, reference: projectCode ? newReference() : '' };
+    }
+    var reference = lastSubmission.reference;
+    if (reference) {
+      data.set('_subject', 'Website Enquiry: ' + reference + ' / ' + projectCode);
+      data.set('reference', reference);
+    }
+
+    status.classList.add('hidden');
     submitBtn.disabled = true;
     submitBtn.textContent = 'Sending…';
 
     fetch('https://formsubmit.co/ajax/enquiry@realguruinc.com', {
       method: 'POST',
       headers: { 'Accept': 'application/json' },
-      body: new FormData(form)
+      body: data
     })
       .then(function (res) { return res.ok ? res.json() : Promise.reject(res); })
       .then(function (result) {
@@ -640,13 +686,14 @@
           throw new Error('Enquiry submission was not accepted');
         }
         status.className = 'alert alert-success text-sm';
-        status.textContent = 'Thank you! We have received your enquiry and will call you back shortly.';
+        status.textContent = 'Enquiry submitted.' + (reference ? ' Reference ' + reference + '.' : '');
         status.classList.remove('hidden');
-        form.reset();
+        if (submissionDetails(new FormData(form)) === details) form.reset();
+        lastSubmission = undefined;
       })
       .catch(function () {
         status.className = 'alert alert-error text-sm';
-        status.innerHTML = 'Something went wrong. Please WhatsApp us instead: <a href="https://wa.me/918683800021" class="link" target="_blank" rel="noopener">Chat on WhatsApp</a>';
+        status.innerHTML = 'We could not confirm the submission. Try again or <a href="https://wa.me/918683800021" class="link" target="_blank" rel="noopener">chat on WhatsApp</a>.';
         status.classList.remove('hidden');
       })
       .finally(function () {
