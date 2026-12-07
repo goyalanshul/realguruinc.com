@@ -466,7 +466,7 @@
         <span class="text-primary font-semibold tracking-widest text-xs uppercase">Talk to Us</span>
         <h2 class="font-display font-bold text-3xl md:text-4xl mt-2">Ready to Invest?<br>Let&rsquo;s Talk.</h2>
         <p class="mt-4 text-neutral-content/75 max-w-md">
-          Send us a message on WhatsApp or fill the form. We will call you back the same day.
+          Send us a message on WhatsApp or use the form to ask about a project.
           No spam, no pressure &mdash; just a simple conversation about what you are looking for.
         </p>
         <div class="mt-8 space-y-4">
@@ -505,7 +505,7 @@
       <div class="card bg-white text-slate-800 shadow-2xl">
         <div class="card-body">
           <h4 class="font-display font-bold text-xl text-slate-900">Send an Enquiry</h4>
-          <p class="text-xs text-slate-500 mb-2">We will call you back within a few hours.</p>
+          <p class="text-xs text-slate-500 mb-2">Share your project and phone number for a callback during office hours.</p>
           <!-- Submits via FormSubmit.co (no account needed) to enquiry@realguruinc.com. -->
           <!-- IMPORTANT: the first-ever submission triggers a one-time "Activate Form" email to that inbox — someone must click it or later submissions will be silently dropped. -->
           <form id="enquiry-form" action="https://formsubmit.co/enquiry@realguruinc.com" method="POST" class="space-y-3 scroll-mt-24">
@@ -654,6 +654,23 @@
     }).join('');
   }
 
+  function showUnconfirmedEnquiry(option, reference) {
+    var message = 'Hello, I would like to ask about ';
+    message += option && option.dataset.projectCode ? option.textContent.trim() : 'Omaxe projects';
+    message += '.';
+    if (reference) message += ' Website enquiry ' + reference + '.';
+
+    var link = document.createElement('a');
+    link.href = 'https://wa.me/918683800021?text=' + encodeURIComponent(message);
+    link.className = 'link';
+    link.target = '_blank';
+    link.rel = 'noopener';
+    link.textContent = 'chat on WhatsApp';
+    status.className = 'alert alert-error text-sm';
+    status.textContent = 'We could not confirm submission.' + (reference ? ' Reference ' + reference + '.' : '') + ' Try again or ';
+    status.append(link, '.');
+  }
+
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     if (honey.value || submitBtn.disabled) return;
@@ -675,10 +692,13 @@
     submitBtn.disabled = true;
     submitBtn.textContent = 'Sending…';
 
+    var controller = new AbortController();
+    var timeout = window.setTimeout(function () { controller.abort(); }, 15000);
     fetch('https://formsubmit.co/ajax/enquiry@realguruinc.com', {
       method: 'POST',
       headers: { 'Accept': 'application/json' },
-      body: data
+      body: data,
+      signal: controller.signal
     })
       .then(function (res) { return res.ok ? res.json() : Promise.reject(res); })
       .then(function (result) {
@@ -692,11 +712,10 @@
         lastSubmission = undefined;
       })
       .catch(function () {
-        status.className = 'alert alert-error text-sm';
-        status.innerHTML = 'We could not confirm the submission. Try again or <a href="https://wa.me/918683800021" class="link" target="_blank" rel="noopener">chat on WhatsApp</a>.';
-        status.classList.remove('hidden');
+        showUnconfirmedEnquiry(selectedOption, reference);
       })
       .finally(function () {
+        window.clearTimeout(timeout);
         submitBtn.disabled = false;
         submitBtn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Send Enquiry';
       });
