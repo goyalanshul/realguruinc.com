@@ -626,8 +626,6 @@
     e.preventDefault();
     if (honey.value) return; // bot filled the hidden field
 
-    form._subject.value = 'Website Enquiry: ' + form.name.value.trim() + ' — ' + form.project.value;
-
     submitBtn.disabled = true;
     submitBtn.textContent = 'Sending…';
 
@@ -637,7 +635,10 @@
       body: new FormData(form)
     })
       .then(function (res) { return res.ok ? res.json() : Promise.reject(res); })
-      .then(function () {
+      .then(function (result) {
+        if (!result || (result.success !== true && result.success !== 'true')) {
+          throw new Error('Enquiry submission was not accepted');
+        }
         status.className = 'alert alert-success text-sm';
         status.textContent = 'Thank you! We have received your enquiry and will call you back shortly.';
         status.classList.remove('hidden');
