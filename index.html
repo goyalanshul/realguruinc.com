@@ -486,7 +486,7 @@
           <h4 class="font-display font-bold text-xl text-slate-900">Send an Enquiry</h4>
           <p class="text-xs text-slate-500 mb-2">Share your project and phone number for a callback during office hours.</p>
           <!-- Submits via FormSubmit.co (no account needed) to enquiry@realguruinc.com. -->
-          <!-- IMPORTANT: the first-ever submission triggers a one-time "Activate Form" email to that inbox — someone must click it or later submissions will be silently dropped. -->
+          <!-- FormSubmit requires activation at the destination before it delivers submissions. -->
           <form id="enquiry-form" action="https://formsubmit.co/enquiry@realguruinc.com" method="POST" class="space-y-3 scroll-mt-24">
             <input type="hidden" name="_subject" value="New Website Enquiry">
             <input type="hidden" name="_template" value="table">
@@ -633,7 +633,7 @@
     }).join('');
   }
 
-  function showUnconfirmedEnquiry(option, reference) {
+  function showEnquiryResult(accepted, option, reference) {
     var message = 'Hello, I would like to ask about ';
     message += option && option.dataset.projectCode ? option.textContent.trim() : 'Omaxe projects';
     message += '.';
@@ -645,9 +645,13 @@
     link.target = '_blank';
     link.rel = 'noopener';
     link.textContent = 'chat on WhatsApp';
-    status.className = 'alert alert-error text-sm';
-    status.textContent = 'We could not confirm submission.' + (reference ? ' Reference ' + reference + '.' : '') + ' Try again or ';
-    status.append(link, '.');
+    var detail = document.createElement('span');
+    detail.textContent = (accepted ? 'Enquiry submitted.' : 'We could not confirm submission.')
+      + (reference ? ' Reference ' + reference + '.' : '')
+      + (accepted ? ' To follow up, ' : ' Try again or ');
+    detail.append(link, '.');
+    status.className = 'alert text-sm ' + (accepted ? 'alert-success' : 'alert-error');
+    status.replaceChildren(detail);
   }
 
   form.addEventListener('submit', function (e) {
@@ -684,14 +688,12 @@
         if (!result || (result.success !== true && result.success !== 'true')) {
           throw new Error('Enquiry submission was not accepted');
         }
-        status.className = 'alert alert-success text-sm';
-        status.textContent = 'Enquiry submitted.' + (reference ? ' Reference ' + reference + '.' : '');
-        status.classList.remove('hidden');
+        showEnquiryResult(true, selectedOption, reference);
         if (submissionDetails(new FormData(form)) === details) form.reset();
         lastSubmission = undefined;
       })
       .catch(function () {
-        showUnconfirmedEnquiry(selectedOption, reference);
+        showEnquiryResult(false, selectedOption, reference);
       })
       .finally(function () {
         window.clearTimeout(timeout);
