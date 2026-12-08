@@ -209,3 +209,19 @@ em { font-weight: 400; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .project-card:hover .card-image img, .button:hover span, .card-cta:hover span, .caption-arrow:hover { transform: none; }
 }
+
+.enquiry-form > p { color: var(--muted); font-size: .9rem; }
+.enquiry-actions { display: flex; flex-wrap: wrap; gap: .55rem; }
+.card-content h3 a:hover { color: #43724f; }
+.detail-header { min-height: 67px; display: flex; justify-content: space-between; align-items: center; gap: .8rem; }
+.detail-header .button { min-height: 40px; }
+.detail-page { padding-block: clamp(2.6rem, 7vw, 6.5rem); }
+.detail-page h1 { max-width: 930px; font-size: clamp(3.2rem, 7vw, 7rem); overflow-wrap: anywhere; }
+.detail-page .hero-description { max-width: 640px; }
+.detail-photo { max-width: 970px; margin-top: 2rem; background: var(--forest); color: var(--white); border-radius: 20px; overflow: hidden; }
+.detail-photo img { object-fit: cover; max-height: 490px; }
+.detail-photo figcaption { padding: .5rem 1rem; font-size: .77rem; }
+.detail-next { margin-top: clamp(2.8rem, 6vw, 5rem); padding-top: 1.5rem; border-top: 1px solid var(--line); max-width: 740px; }
+.detail-next h2 { font-size: clamp(2.9rem, 5vw, 4.65rem); }
+.detail-next p { color: var(--muted); margin: .85rem 0 1rem; }
+.detail-register { display: inline-flex; gap: .4rem; text-decoration: underline; text-underline-offset: .2em; font-weight: 650; color: var(--forest); }
