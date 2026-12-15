@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://telegram.org 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Real Guru · Aaj ki baat</title>
+<script src="https://telegram.org/js/telegram-web-app.js?65"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5f1;color:#101f3e;font:17px/1.45 system-ui,sans-serif}
+main{width:min(100%,520px);margin:auto;padding:20px 16px 38px}header{display:flex;align-items:center;gap:12px;color:#303193;font-size:14px;font-weight:750}
+header b{background:#071737;color:#e6c690;padding:7px 10px;border-radius:10px;font:700 19px Georgia}
+h1{font-size:29px;letter-spacing:-.7px;margin:17px 0 5px}p{margin:4px 0 12px;color:#495570;font-size:15px}
+textarea,button,select{font:inherit;color:inherit;width:100%;border:1px solid #8790a5;border-radius:12px;background:white;padding:12px;min-height:50px}
+textarea{display:block;min-height:125px;resize:vertical}label{display:block;font-weight:650;margin:12px 0 5px}
+button{margin-top:16px;background:#303193;color:white;font-weight:700;border:none;cursor:pointer}
+button:disabled{background:#616b81;cursor:default}#status{margin-top:10px;font-weight:600;color:#303193}
+:focus-visible{outline:3px solid #3459be;outline-offset:3px}
+</style>
+</head>
+<body><main>
+<header><b>RG</b> REAL GURU · OFFICE</header>
+<h1><label for="note">Kya baat hui?</label></h1>
+<p>Likho ya keyboard ka mic dabao. Naam, number ya paise ki private detail mat likho.</p>
+<textarea id="note" maxlength="850" required placeholder="Jaise, plot pasand aaya. Kal ghar walon se baat karke 3 baje phone karne ko bola." autocomplete="off"></textarea>
+<label for="result">Kya hua?</label>
+<select id="result">
+<option value="note">Sirf note likhna hai</option>
+<option value="talk">Phone par baat hui</option><option value="miss">Phone nahi utha</option>
+<option value="wa">WhatsApp bheja</option><option value="mail">Email ya portal par jawab diya</option>
+<option value="book">Office aana tay hua</option><option value="visit">Office aa gaye</option>
+<option value="site">Site par aaye</option><option value="stop">Contact band karo</option>
+</select>
+<label for="next">Phir kab dekhna hai?</label>
+<select id="next"><option value="">Abhi tay nahi</option><option value="later">1 ghante baad</option><option value="day">Kal subah</option><option value="week">7 din baad</option></select>
+<button id="save" disabled>Note bhejo</button>
+<p role="status" id="status">Telegram mein /leads kholo. Sahi kaam ke neeche “Note likho” dabao.</p>
+</main>
+<script>
+const el=id=>document.getElementById(id), app=window.Telegram?.WebApp;
+const key=new URLSearchParams(location.search).get('k');
+el('result').onchange=()=>{el('next').disabled=el('result').value==='stop';if(el('next').disabled)el('next').value=''};
+if(app && app.platform!=='unknown' && /^[a-f0-9]{32}$/.test(key||'')){
+ app.ready();app.expand();el('save').disabled=false;
+ el('status').textContent='Telegram par “Note mil gaya” ka intezaar karo.';
+ el('save').onclick=()=>{
+ const note=el('note').value.trim();
+ if(!note || /(?:\d[\s().+-]*){9}|\S+@\S+/.test(note)){
+ el('status').textContent='Chhota note likho. Phone aur email hata do.';el('note').focus();return}
+ const payload=JSON.stringify({key,note,result:el('result').value,next:el('next').value});
+ if(new TextEncoder().encode(payload).length>4096){el('status').textContent='Thoda chhota likho.';return}
+ el('save').disabled=true;
+ try{app.sendData(payload)}catch{el('save').disabled=false;el('status').textContent='Nahi gaya. Telegram se phir kholo.'}
+ };
+}
+</script></body></html>
