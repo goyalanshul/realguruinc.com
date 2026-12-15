@@ -17,11 +17,8 @@
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://realguruinc.com/assets/projects/omaxe-chowk.jpg">
 
-  <meta name="theme-color" content="#f6f5ee">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="stylesheet" href="style.css?v=dd4bc522c9">
 
   <!-- SCHEMA MARKUP — LocalBusiness + RealEstateAgent -->
   <script type="application/ld+json">
@@ -52,11 +49,11 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="#home" aria-label="Real Guru Inc home"><span class="brand-mark" aria-hidden="true">RG</span><span>Real Guru<span class="brand-inc"> Inc.</span></span></a>
+      <a class="brand" href="#home" aria-label="Real Guru Inc home"><img src="/assets/logo-real-guru.png" alt="Real Guru" width="575" height="290"></a>
       <nav class="desktop-nav" aria-label="Main navigation">
         <a href="#projects">Projects</a><a href="#about">About</a><a href="#services">Services</a>
       </nav>
-      <a class="button button-outline header-enquiry" href="#enquiry-form">Get in touch <span aria-hidden="true">↗</span></a>
+      <a class="button button-primary header-enquiry" href="#enquiry-form">Get in touch <span aria-hidden="true">↗</span></a>
       <details class="mobile-nav">
         <summary aria-label="Menu"><span></span><span></span></summary>
         <nav aria-label="Mobile navigation">
@@ -67,6 +64,7 @@
   </header>
 
   <main id="main">
+    <div class="stage">
     <section class="wrap hero" id="home" aria-labelledby="hero-heading">
       <div class="hero-copy">
         <p class="eyebrow hero-in"><span class="status-dot"></span> Authorized Omaxe dealer</p>
@@ -74,45 +72,65 @@
         <p class="hero-description hero-in">Explore residential plots and commercial spaces. Get local guidance on current availability, pricing, and your next visit.</p>
         <div class="hero-actions hero-in">
           <a class="button button-primary" href="#projects">Explore projects <span aria-hidden="true">↓</span></a>
-          <a class="button button-text" href="https://wa.me/918683800021" target="_blank" rel="noopener">Talk on WhatsApp <span aria-hidden="true">↗</span></a>
+          <a class="button button-text" href="https://wa.me/918683800021" target="_blank" rel="noopener"><span class="icon chat" aria-hidden="true"></span>Talk on WhatsApp</a>
         </div>
         <p class="hero-note hero-in">Based in Ambala <span aria-hidden="true">·</span> Established 2010</p>
       </div>
-      <figure class="hero-media">
-        <div class="hero-image">
-          <img src="assets/projects/omaxe-chowk.jpg" alt="Architectural rendering of Omaxe Chowk at dusk" width="1024" height="650" fetchpriority="high">
+      <section class="collection" aria-label="Featured project renderings" aria-roledescription="carousel">
+        <div class="cities" role="group" aria-label="Featured project location" hidden>
+          <button type="button" aria-pressed="true">Ludhiana</button>
+          <button type="button" aria-pressed="false">New Chandigarh</button>
         </div>
-        <figcaption class="hero-caption">
-          <div><span class="caption-label">Featured project</span><a href="#omaxe-chowk">Omaxe Chowk</a></div>
-          <a class="caption-arrow" href="#omaxe-chowk" aria-label="Explore Omaxe Chowk">↗</a>
-        </figcaption>
-      </figure>
+        <div class="deck">
+          <figure class="view" data-position="front">
+            <a href="/omaxe-chowk-ludhiana/"><img draggable="false" src="assets/projects/omaxe-chowk.jpg" alt="Omaxe Chowk at dusk – architectural rendering" fetchpriority="high">
+            <span class="legend"><span><small>Ludhiana · Project rendering</small>Omaxe Chowk</span><b aria-hidden="true">↗</b></span></a>
+          </figure>
+          <figure class="view" data-position="right" inert>
+            <a href="/omaxe-world-street-west-zone-new-chandigarh/"><img draggable="false" src="assets/projects/west-zone-plaza.webp" alt="Fountain at sunset – architectural rendering" fetchpriority="low">
+            <span class="legend"><span><small>New Chandigarh · Project rendering</small>Omaxe World Street West Zone</span><b aria-hidden="true">↗</b></span></a>
+          </figure>
+          <figure class="view" data-position="left" inert>
+            <a href="/omaxe-chowk-ludhiana/"><img draggable="false" src="assets/projects/chowk-atrium.webp" alt="Inside the retail atrium – architectural rendering" fetchpriority="low">
+            <span class="legend"><span><small>Ludhiana · Project rendering</small>Omaxe Chowk</span><b aria-hidden="true">↗</b></span></a>
+          </figure>
+        </div>
+        <div class="controls" hidden>
+          <button aria-label="Previous rendering">←</button>
+          <span class="count">01</span><span class="meter"></span><span>03</span>
+          <button aria-label="Next rendering">→</button>
+        </div>
+        <span class="sr" role="status"></span>
+      </section>
     </section>
 
+    </div>
     <section class="projects section-pad" id="projects" aria-labelledby="projects-heading">
       <div class="wrap">
         <div class="section-top" data-reveal>
           <div><p class="eyebrow">Explore properties</p><h2 id="projects-heading">Find the right <em>fit.</em></h2></div>
           <p>Review the project details and ask us for today’s availability, layouts, and a quote.</p>
         </div>
-        <div class="filters" aria-label="Filter projects" hidden>
+        <div class="filters" role="group" aria-label="Filter projects" hidden>
           <button type="button" aria-pressed="true" data-filter="all">All properties</button>
-          <button type="button" aria-pressed="false" data-filter="residential">Residential</button>
           <button type="button" aria-pressed="false" data-filter="commercial">Commercial</button>
+          <button type="button" aria-pressed="false" data-filter="residential">Residential</button>
         </div>
+        <details class="compare">
+          <summary><span class="icon columns" aria-hidden="true"></span>Compare commercial projects</summary>
+          <table>
+            <thead><tr><th scope="col">Omaxe Chowk</th><th scope="col">Omaxe World Street West Zone</th></tr></thead>
+            <tbody>
+              <tr><td>Ludhiana<br>Near Fountain Chowk, Ghumar Mandi</td><td>New Chandigarh<br>SAS Nagar</td></tr>
+              <tr><td>Retail shops and showrooms</td><td>Ground-plus-three shop-cum-offices and retail space</td></tr>
+              <tr hidden id="comparison-registration"><td data-registration="omaxe-chowk"></td><td data-registration="world-street"></td></tr>
+              <tr><td><a href="#enquiry-form" data-enquiry-project="omaxe-chowk" aria-label="Enquire about Omaxe Chowk">Enquire ↓</a></td><td><a href="#enquiry-form" data-enquiry-project="world-street" aria-label="Enquire about World Street">Enquire ↓</a></td></tr>
+            </tbody>
+          </table>
+        </details>
         <div class="project-grid">
-          <article class="project-card" id="world-street" data-category="commercial" data-reveal>
-            <div class="card-image"><img src="assets/projects/world-street.jpg" alt="Architectural rendering of World Street West Zone" width="1239" height="566" loading="lazy"></div>
-            <div class="card-content">
-              <p class="card-type">Commercial · New Chandigarh</p>
-              <h3><a href="/omaxe-world-street-west-zone-new-chandigarh/">Omaxe World Street <em>West Zone</em></a></h3>
-              <p>Ground-plus-three shop-cum-offices and retail space in New Chandigarh, SAS Nagar.</p>
-              <a class="rera-link" href="https://nsearchives.nseindia.com/corporate/OMAXE_05082025194749_Intimation_of_RERA_05_08_2025.pdf#page=2" target="_blank" rel="noopener">RERA PBRERA-SAS80-PC0370 <span aria-hidden="true">↗</span></a>
-              <div class="card-actions"><a class="card-cta" href="#enquiry-form" data-enquiry-project="world-street" aria-label="Enquire online about Omaxe World Street West Zone">Enquire <span aria-hidden="true">↗</span></a><a class="card-chat" href="https://wa.me/918683800021?text=Hi%2C%20I%E2%80%99m%20interested%20in%20Omaxe%20World%20Street%20West%20Zone.%20Please%20share%20current%20availability%20and%20pricing." target="_blank" rel="noopener">WhatsApp <span aria-hidden="true">↗</span></a></div>
-            </div>
-          </article>
           <article class="project-card" id="omaxe-chowk" data-category="commercial" data-reveal>
-            <div class="card-image"><img src="assets/projects/omaxe-chowk/gallery_1.jpg" alt="Architectural rendering of the central plaza at Omaxe Chowk" width="1240" height="591" loading="lazy"></div>
+            <div class="card-image"><span class="render-label">Project rendering</span><img src="assets/projects/chowk-street.webp" alt="Architectural rendering of Omaxe Chowk’s street frontage" width="1240" height="591" loading="lazy"></div>
             <div class="card-content">
               <p class="card-type">Commercial · Ludhiana</p>
               <h3><a href="/omaxe-chowk-ludhiana/">Omaxe Chowk</a></h3>
@@ -121,8 +139,17 @@
               <div class="card-actions"><a class="card-cta" href="#enquiry-form" data-enquiry-project="omaxe-chowk" aria-label="Enquire online about Omaxe Chowk">Enquire <span aria-hidden="true">↗</span></a><a class="card-chat" href="https://wa.me/918683800021?text=Hi%2C%20I%E2%80%99m%20interested%20in%20Omaxe%20Chowk%2C%20Ludhiana.%20Please%20share%20current%20availability%20and%20pricing." target="_blank" rel="noopener">WhatsApp <span aria-hidden="true">↗</span></a></div>
             </div>
           </article>
+          <article class="project-card" id="world-street" data-category="commercial" data-reveal>
+            <div class="card-image"><span class="render-label">Project rendering</span><img src="assets/projects/world-street.jpg" alt="Architectural rendering of World Street West Zone" width="1239" height="566" loading="lazy"></div>
+            <div class="card-content">
+              <p class="card-type">Commercial · New Chandigarh</p>
+              <h3><a href="/omaxe-world-street-west-zone-new-chandigarh/">Omaxe World Street <em>West Zone</em></a></h3>
+              <p>Ground-plus-three shop-cum-offices and retail space in New Chandigarh, SAS Nagar.</p>
+              <a class="rera-link" href="https://nsearchives.nseindia.com/corporate/OMAXE_05082025194749_Intimation_of_RERA_05_08_2025.pdf#page=2" target="_blank" rel="noopener">RERA PBRERA-SAS80-PC0370 <span aria-hidden="true">↗</span></a>
+              <div class="card-actions"><a class="card-cta" href="#enquiry-form" data-enquiry-project="world-street" aria-label="Enquire online about Omaxe World Street West Zone">Enquire <span aria-hidden="true">↗</span></a><a class="card-chat" href="https://wa.me/918683800021?text=Hi%2C%20I%E2%80%99m%20interested%20in%20Omaxe%20World%20Street%20West%20Zone.%20Please%20share%20current%20availability%20and%20pricing." target="_blank" rel="noopener">WhatsApp <span aria-hidden="true">↗</span></a></div>
+            </div>
+          </article>
           <article class="project-card" id="royal-nest" data-category="residential" data-reveal>
-            <div class="card-image plot-art" aria-hidden="true"><div class="plot-outline"></div><span>Royal<br><i>Nest</i></span></div>
             <div class="card-content">
               <p class="card-type">Residential plots · Ludhiana</p>
               <h3><a href="/omaxe-royal-nest-ludhiana/">Omaxe Royal Nest</a></h3>
@@ -194,13 +221,13 @@
           <h3 id="enquiry-heading">Ask about a property</h3>
           <p>Choose what you need. You can edit the message in WhatsApp before sending.</p>
           <label for="cf-project">Project or area
-            <select id="cf-project" name="project">
+            <span class="project-select"><span id="chosen" aria-hidden="true" hidden></span><select id="cf-project" name="project">
               <option data-project-code="general">General Enquiry</option>
-              <option data-project-code="royal-nest">Omaxe Royal Nest (Plots, Ludhiana)</option>
-              <option data-project-code="world-street">Omaxe World Street West Zone (New Chandigarh)</option>
               <option data-project-code="omaxe-chowk">Omaxe Chowk (Ludhiana)</option>
+              <option data-project-code="world-street">Omaxe World Street West Zone (New Chandigarh)</option>
+              <option data-project-code="royal-nest">Omaxe Royal Nest (Plots, Ludhiana)</option>
               <option data-project-code="nh-152">Homes near NH-152</option>
-            </select>
+            </select></span>
           </label>
           <label for="cf-goal">What would you like to do?
             <select id="cf-goal">
@@ -221,13 +248,14 @@
 
   <footer class="footer">
     <div class="wrap footer-inner">
-      <a class="brand" href="#home" aria-label="Real Guru Inc home"><span class="brand-mark" aria-hidden="true">RG</span><span>Real Guru<span class="brand-inc"> Inc.</span></span></a>
+      <a class="brand" href="#home" aria-label="Real Guru Inc home"><img src="/assets/real-master.svg" alt="Real Guru – Your Dreams, Our Responsibility" width="1190" height="458"></a>
       <p>© 2026 Real Guru Inc. · GSTIN 06AFHPG6040C2ZZ</p>
       <nav class="footer-nav" aria-label="Footer navigation"><a href="#faq">FAQ</a><a href="#home">Back to top <span aria-hidden="true">↑</span></a></nav>
     </div>
   </footer>
 
 <script src="/enquiry.js"></script>
+<script src="/motion.js"></script>
 
 <script>
 (function () {
@@ -242,6 +270,12 @@
     link.addEventListener('click', function () { navigation.open = false; });
   });
 
+  document.querySelectorAll('[data-registration]').forEach(cell => {
+    const card = document.getElementById(cell.dataset.registration);
+    cell.append(card.querySelector('.rera-link').cloneNode(true));
+  });
+
+  document.getElementById('comparison-registration').hidden = false;
   var filters = document.querySelector('.filters');
   var buttons = filters.querySelectorAll('button');
   var projects = document.querySelectorAll('[data-category]');
@@ -249,6 +283,7 @@
   buttons.forEach(function (button) {
     button.addEventListener('click', function () {
       var category = button.dataset.filter;
+      document.querySelector('.compare').hidden = category === 'residential';
       buttons.forEach(function (item) { item.setAttribute('aria-pressed', String(item === button)); });
       projects.forEach(function (project) { project.hidden = category !== 'all' && project.dataset.category !== category; });
     });
@@ -262,9 +297,7 @@
     }
   }
   window.addEventListener('hashchange', function () { revealLinkedProject(window.location.hash); });
-  document.querySelectorAll('a[href="#omaxe-chowk"]').forEach(function (link) {
-    link.addEventListener('click', function () { revealLinkedProject(link.hash); });
-  });
+
 
   if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     var observer = new IntersectionObserver(function (entries) {
