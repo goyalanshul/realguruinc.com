@@ -13,7 +13,7 @@
 main{width:min(100%,520px);margin:auto;padding:20px 16px 38px}header{display:flex;align-items:center;gap:12px;color:#303193;font-size:14px;font-weight:750}
 header b{background:#071737;color:#e6c690;padding:7px 10px;border-radius:10px;font:700 19px Georgia}
 h1{font-size:29px;letter-spacing:-.7px;margin:17px 0 5px}p{margin:4px 0 12px;color:#495570;font-size:15px}
-textarea,button,select{font:inherit;color:inherit;width:100%;border:1px solid #8790a5;border-radius:12px;background:white;padding:12px;min-height:50px}
+textarea,button,select,input{font:inherit;color:inherit;width:100%;border:1px solid #8790a5;border-radius:12px;background:white;padding:12px;min-height:50px}
 textarea{display:block;min-height:125px;resize:vertical}label{display:block;font-weight:650;margin:12px 0 5px}
 button{margin-top:16px;background:#303193;color:white;font-weight:700;border:none;cursor:pointer}
 button:disabled{background:#616b81;cursor:default}#status{margin-top:10px;font-weight:600;color:#303193}
@@ -34,14 +34,20 @@ button:disabled{background:#616b81;cursor:default}#status{margin-top:10px;font-w
 <option value="site">Site par aaye</option><option value="stop">Contact band karo</option>
 </select>
 <label for="next">Phir kab dekhna hai?</label>
-<select id="next"><option value="">Abhi tay nahi</option><option value="later">1 ghante baad</option><option value="day">Kal subah</option><option value="week">7 din baad</option></select>
+<select id="next"><option value="">Abhi tay nahi</option><option value="exact">Din aur time chuno</option><option value="later">1 ghante baad</option><option value="day">Kal subah</option><option value="week">7 din baad</option></select>
+<div id="clock" hidden>
+<label for="when">Din aur time · India</label>
+<input id="when" type="datetime-local">
+<p>Subah 10 se shaam 5 se pehle ka time chuno.</p>
+</div>
 <button id="save" disabled>Note bhejo</button>
 <p role="status" id="status">Telegram mein /leads kholo. Sahi kaam ke neeche “Note likho” dabao.</p>
 </main>
 <script>
 const el=id=>document.getElementById(id), app=window.Telegram?.WebApp;
 const key=new URLSearchParams(location.search).get('k');
-el('result').onchange=()=>{el('next').disabled=el('result').value==='stop';if(el('next').disabled)el('next').value=''};
+el('next').onchange=()=>{el('clock').hidden=el('next').value!=='exact'};
+el('result').onchange=()=>{el('next').disabled=el('result').value==='stop';if(el('next').disabled)el('next').value='';el('next').onchange()};
 if(app && app.platform!=='unknown' && /^[a-f0-9]{32}$/.test(key||'')){
  app.ready();app.expand();el('save').disabled=false;
  el('status').textContent='Telegram par “Note mil gaya” ka intezaar karo.';
@@ -49,7 +55,15 @@ if(app && app.platform!=='unknown' && /^[a-f0-9]{32}$/.test(key||'')){
  const note=el('note').value.trim();
  if(!note || /(?:\d[\s().+-]*){9}|\S+@\S+/.test(note)){
  el('status').textContent='Chhota note likho. Phone aur email hata do.';el('note').focus();return}
- const payload=JSON.stringify({key,note,result:el('result').value,next:el('next').value});
+ let next=el('next').value;
+ if(next==='exact'){
+   next=el('when').value;
+   const due=Date.parse(next+'+05:30'), now=Date.now();
+   if(!/^\d{4}-\d{2}-\d{2}T1[0-6]:[0-5]\d$/.test(next)||!Number.isFinite(due)||due<=now||due>now+366*86400000){
+     el('status').textContent='Aage ka time chuno. India mein 10 am se 5 pm se pehle, ek saal ke andar.';el('when').focus();return
+   }
+ }
+ const payload=JSON.stringify({key,note,result:el('result').value,next});
  if(new TextEncoder().encode(payload).length>4096){el('status').textContent='Thoda chhota likho.';return}
  el('save').disabled=true;
  try{app.sendData(payload)}catch{el('save').disabled=false;el('status').textContent='Nahi gaya. Telegram se phir kholo.'}
